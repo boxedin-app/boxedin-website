@@ -125,3 +125,7 @@ h2.tag{margin-top:0;line-height:inherit}
 html:has(body.scan){scroll-padding-bottom:120px}
 .vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 main{overflow-wrap:break-word}
+/* 12-01-2026 monthly accessibility audit: orange "In" in the How it works heading reaches 3 to 1 on cream (3.69 to 1); brand orange stays in dark mode (6.3 to 1) */
+.in-accent{color:#D95300}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .in-accent{color:var(--orange)}}
+:root[data-theme="dark"] .in-accent{color:var(--orange)}
