@@ -309,6 +309,14 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
   }
 
   // Every word on screen, in both languages. Durations are in milliseconds (about 30 seconds before the final card).
+  // 12-27-2026 (approved by Wanda): the price scene follows the same founding offer switch as checkout.
+  // First the date (offer ends 12-31-2026, 11:59:59 PM New York time), then the server's real answer.
+  var offerOpen = Date.now() < Date.parse('2027-01-01T05:00:00Z');
+  fetch('https://udgkfaexenahxysamgzo.supabase.co/rest/v1/rpc/founding_status', { method: 'POST', headers: { apikey: 'sb_publishable_SCV7TKQT1joenEhpYZ-0-g_NEoaT091', 'Content-Type': 'application/json' }, body: '{}' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rows) { var row = Array.isArray(rows) ? rows[0] : rows; if (row && typeof row.is_open === 'boolean') offerOpen = row.is_open; })
+    .catch(function () {});
+
   var SCENES = [
     { tone: 'dark', ms: 3500, en: function () { return '' +
         '<p class="clock">7:02 AM · BRONX</p>' +
@@ -386,18 +394,20 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
     { tone: 'light', ms: 4500, en: function () { return '' +
         '<p class="kicker">Affordable for every household</p>' +
         '<h2>Less than $1 a week.</h2>' +
-        '<div class="price"><p class="tag">Founding Member · yearly</p><p class="big">$27.99<span> /year</span></p><p>For years 1 and 2. About 54¢ a week. Plus tax where applicable.</p></div>' +
+        (offerOpen ? '<div class="price"><p class="tag">Founding Member · yearly</p><p class="big">$27.99<span> /year</span></p><p>For years 1 and 2. About 54¢ a week. Plus tax where applicable.</p></div>'
+          : '<div class="price"><p class="tag">Yearly membership</p><p class="big">$35.99<span> /year</span></p><p>For years 1 and 2. About 69¢ a week. Plus tax where applicable.</p></div>') +
         '<div class="checks">' +
           '<p>' + I.check + '<span>One plan covers up to 2 cars and up to 4 phones for alerts.</span></p>' +
-          '<p>' + I.check + '<span>First 100 founders: $9.99 setup waived.</span></p>' +
+          '<p>' + I.check + (offerOpen ? '<span>First 100 founders: $9.99 setup waived.</span></p>' : '<span>Plus $9.99 one-time setup.</span></p>') +
         '</div>'; },
       es: function () { return '' +
         '<p class="kicker">Al alcance de cada hogar</p>' +
         '<h2>Menos de $1 a la semana.</h2>' +
-        '<div class="price"><p class="tag">Miembro fundador · anual</p><p class="big">$27.99<span> /año</span></p><p>Para los años 1 y 2. Unos 54¢ por semana. Más impuestos donde correspondan.</p></div>' +
+        (offerOpen ? '<div class="price"><p class="tag">Miembro fundador · anual</p><p class="big">$27.99<span> /año</span></p><p>Para los años 1 y 2. Unos 54¢ por semana. Más impuestos donde correspondan.</p></div>'
+          : '<div class="price"><p class="tag">Membresía anual</p><p class="big">$35.99<span> /año</span></p><p>Para los años 1 y 2. Unos 69¢ por semana. Más impuestos donde correspondan.</p></div>') +
         '<div class="checks">' +
           '<p>' + I.check + '<span>Un plan cubre hasta 2 carros y hasta 4 teléfonos para alertas.</span></p>' +
-          '<p>' + I.check + '<span>Primeros 100 fundadores: configuración de $9.99 eximida.</span></p>' +
+          '<p>' + I.check + (offerOpen ? '<span>Primeros 100 fundadores: configuración de $9.99 eximida.</span></p>' : '<span>Más una configuración única de $9.99.</span></p>') +
         '</div>'; } },
 
     { tone: 'orange', ms: 4500, en: function () { return '' +

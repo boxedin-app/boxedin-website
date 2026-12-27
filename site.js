@@ -28,6 +28,23 @@ window.BoxedIn = (function () {
     return lang;
   }
 
+  // 12-27-2026 (approved by Wanda): the price card follows the same offer switch as checkout.
+  // First the date (the founding offer ends 12-31-2026, 11:59:59 PM New York time), then the server's real answer,
+  // so the founder card also closes early if the 500 spots run out.
+  var OFFER_ENDS = Date.parse("2027-01-01T05:00:00Z");
+  function offerCard() {
+    var founder = document.getElementById("founder-card"), regular = document.getElementById("regular-card");
+    if (!founder || !regular) return;
+    function show(open) { founder.hidden = !open; regular.hidden = open; }
+    show(Date.now() < OFFER_ENDS);
+    fetch(API + "/rest/v1/rpc/founding_status", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        var row = Array.isArray(rows) ? rows[0] : rows;
+        if (row && typeof row.is_open === "boolean") show(row.is_open);
+      }).catch(function () {});
+  }
+
   // Real founder count from the database. Hidden if it can't load, so a wrong number never shows.
   function foundingSpots() {
     fetch(API + "/rest/v1/rpc/founding_status", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: "{}" })
@@ -79,5 +96,5 @@ window.BoxedIn = (function () {
     check();
   }
 
-  return { API: API, KEY: KEY, initLang: initLang, applyLang: applyLang, foundingSpots: foundingSpots, waivedSetups: waivedSetups, watchViews: watchViews };
+  return { API: API, KEY: KEY, initLang: initLang, applyLang: applyLang, offerCard: offerCard, foundingSpots: foundingSpots, waivedSetups: waivedSetups, watchViews: watchViews };
 })();
