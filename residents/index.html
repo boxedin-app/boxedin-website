@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Make your block a Quiet Block | BoxedIn</title>
-<meta name="description" content="A 30-second look at BoxedIn: scan the sticker, the owner gets a private alert, they move. No honking. Join the waitlist.">
+<meta name="description" content="A 30-second look at BoxedIn: scan the sticker, the owner gets a private alert, they move. No honking. Get BoxedIn on the App Store.">
 <meta name="theme-color" content="#14161A">
 <link rel="icon" href="/favicon.ico?v=11-12-2026" sizes="48x48"><link rel="icon" href="/favicon-32.png?v=11-12-2026" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=11-12-2026">
 <meta property="og:title" content="Make your block a Quiet Block | BoxedIn">
@@ -210,11 +210,12 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
 .cta {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 60px; border-radius: 14px; background: var(--orange); color: var(--ink);
-  font: 700 22px/1 var(--display); text-transform: uppercase; letter-spacing: 1px; text-decoration: none;
+  font: 700 clamp(12px, 4.2vw, 18px)/1 var(--display); text-transform: uppercase; letter-spacing: .5px; text-decoration: none; padding: 0 12px; white-space: nowrap;
 }
-.cta svg { width: 22px; height: 22px; }
+.cta svg { width: 20px; height: 20px; flex: none; }
 .meta { display: flex; flex-direction: column; gap: 6px; }
 .meta p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted-dark); }
+.meta a { color: inherit; font-weight: 700; }
 .again { align-self: flex-start; display: flex; align-items: center; gap: 8px; border: 1px solid #3A3E46; background: transparent; color: var(--paper); border-radius: 999px; min-height: 44px; padding: 0 18px; font: 600 14px/1 var(--body); cursor: pointer; }
 .again svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -278,7 +279,8 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
 
 <script>
 (function () {
-  var WAITLIST = 'https://mailchi.mp/boxedinnyc/residents';
+  var WAITLIST = 'https://mailchi.mp/boxedinnyc/residents'; // Android "Get notified" list
+  var APP_STORE = 'https://apps.apple.com/us/app/boxedin-scan-dont-honk/id6830254968'; // 12-27-2026 (approved by Wanda): the app is live
   var LOGO = document.querySelector('.logo img').src;
 
   var I = {
@@ -422,14 +424,14 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
     { tone: 'dark', ms: 0, final: true, en: function () { return '' +
         '<div class="final-logo"><img src="' + LOGO + '" alt="BoxedIn. Scan. Don&#39;t Honk."></div>' +
         '<h2>Be first on your block.</h2>' +
-        '<div class="meta"><p>BoxedIn opens in New York City on Monday, November 16. The waitlist gets the link first.</p><p>Launching first on iPhone. Android coming soon.</p></div>' +
-        '<a class="cta" id="cta" href="' + WAITLIST + '" rel="noopener">Join the waitlist ' + I.arrow + '</a>' +
+        '<div class="meta"><p>Now live in New York City, on iPhone.</p><p>On Android? The app is coming soon. <a href="' + WAITLIST + '" rel="noopener">Get notified</a>.</p></div>' +
+        '<a class="cta" id="cta" href="' + APP_STORE + '" rel="noopener">Get BoxedIn on the App&nbsp;Store ' + I.arrow + '</a>' +
         '<button type="button" class="again" id="btn-again">' + I.replay + 'Watch again</button>'; },
       es: function () { return '' +
         '<div class="final-logo"><img src="' + LOGO + '" alt="BoxedIn. Scan. Don&#39;t Honk."></div>' +
         '<h2>Sea el primero en su cuadra.</h2>' +
-        '<div class="meta"><p>BoxedIn abre en la ciudad de Nueva York el lunes 16 de noviembre. La lista de espera recibe el enlace primero.</p><p>Primero en iPhone. La app para Android llegará pronto.</p></div>' +
-        '<a class="cta" id="cta" href="' + WAITLIST + '" rel="noopener">Unirme a la lista de espera ' + I.arrow + '</a>' +
+        '<div class="meta"><p>Ya disponible en la ciudad de Nueva York, en iPhone.</p><p>¿Tiene Android? La app llegará pronto. <a href="' + WAITLIST + '" rel="noopener">Avísenme</a>.</p></div>' +
+        '<a class="cta" id="cta" href="' + APP_STORE + '" rel="noopener">Descargue BoxedIn en el App&nbsp;Store ' + I.arrow + '</a>' +
         '<button type="button" class="again" id="btn-again">' + I.replay + 'Ver otra vez</button>'; } }
   ];
 
