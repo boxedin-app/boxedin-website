@@ -171,6 +171,9 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
 .price .tag { font: 700 12px/1 var(--body); letter-spacing: 2.5px; text-transform: uppercase; color: var(--orange); margin: 0; }
 .price .big { font: 700 64px/1 var(--display); margin: 0; white-space: nowrap; }
 .price .big span { color: var(--orange); font-size: 30px; }
+.price p.ends { align-self: flex-start; background: var(--orange); color: var(--ink); font: 700 16px/1 var(--display); letter-spacing: 1px; text-transform: uppercase; border-radius: 999px; padding: 9px 14px; margin: 0 0 4px; }
+.price b { color: var(--paper); }
+.terms { margin: 0; font-size: 12.5px; line-height: 1.4; opacity: .8; }
 .price p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--muted-dark); }
 .checks { display: flex; flex-direction: column; gap: 10px; }
 .checks p { margin: 0; display: flex; gap: 10px; font-size: 16px; line-height: 1.4; color: var(--ink); }
@@ -240,6 +243,18 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
   .cars.chase span:first-child { background-color: var(--orange); color: var(--ink); }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-height: 700px) {
+  .scene:has(.ends) { gap: 12px; }
+  .scene:has(.ends) h2 { font-size: 30px; }
+  .scene:has(.ends) .price { padding: 14px 16px; gap: 5px; }
+  .scene:has(.ends) .price .big { font-size: 46px; }
+  .scene:has(.ends) .price p.ends { font-size: 14px; padding: 7px 12px; }
+  .scene:has(.ends) .price .big span { font-size: 22px; }
+  .scene:has(.ends) .price p:not(.big):not(.ends), .scene:has(.ends) .checks span { font-size: 14px; line-height: 1.35; }
+  .scene:has(.ends) .checks { gap: 6px; }
+  .scene:has(.ends) .terms { font-size: 11.5px; line-height: 1.3; }
+}
+@media (max-width: 340px) { .scene:has(.ends) .kicker { display: none; } }
 </style>
 </head>
 <body>
@@ -273,7 +288,7 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
   <button type="button" class="start" id="btn-start">
     <span class="play"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1v12l11-6z"/></svg></span>
     <b id="start-t">Tap to play</b>
-    <span id="start-s">32 seconds · sound on</span>
+    <span id="start-s">34 seconds · sound on</span>
   </button>
 </main>
 
@@ -318,6 +333,21 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (rows) { var row = Array.isArray(rows) ? rows[0] : rows; if (row && typeof row.is_open === 'boolean') offerOpen = row.is_open; })
     .catch(function () {});
+
+  // 12-27-2026 (Wanda): founder price scene with its deadline. Fixed wording, no day count, so it also works as a posted video.
+  function founderScene(l) {
+    var es = l === 'es';
+    return '<p class="kicker">' + (es ? 'Precio especial de fundador' : 'Special Founding Member price') + '</p>' +
+      '<h2>' + (es ? 'Solo hasta el 31&nbsp;de&nbsp;diciembre.' : 'Only until December&nbsp;31.') + '</h2>' +
+      '<div class="price"><p class="ends">' + (es ? 'Vence pronto' : 'Expires soon') + '</p><p class="big">$27.99<span> ' + (es ? '/año' : '/year') + '</span></p>' +
+      '<p>' + (es ? 'Su segundo año se renueva a $27.99, más impuestos donde correspondan.' : 'Your second year renews at $27.99, plus tax where applicable.') + '</p>' +
+      '<p><b>' + (es ? 'Precio regular: $35.99 al año, a partir del 1 de enero de 2027.' : 'Regular price: $35.99 a year, starting January 1, 2027.') + '</b></p></div>' +
+      '<div class="checks">' +
+        '<p>' + I.check + '<span>' + (es ? 'Ahorre $8 al año en sus primeros dos años.' : 'Save $8 a year in your first two years.') + '</span></p>' +
+        '<p>' + I.check + '<span>' + (es ? 'Primeros 100 fundadores: configuración de $9.99 eximida.' : 'First 100 founders: $9.99 setup waived.') + '</span></p>' +
+      '</div>' +
+      '<p class="terms">' + (es ? 'Para miembros de la ciudad de Nueva York. Termina el 31 de diciembre de 2026 o cuando se llenen los 500 lugares, lo que ocurra primero.' : 'Open to New York City members. Ends on 12-31-2026 or when 500 spots are filled, whichever comes first.') + '</p>';
+  }
 
   var SCENES = [
     { tone: 'dark', ms: 3500, en: function () { return '' +
@@ -393,23 +423,21 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
           '<div class="row">' + I.chat + '<div><h3>Hablamos español</h3><p>La app, los correos y el servicio, en inglés y español.</p></div></div>' +
         '</div>'; } },
 
-    { tone: 'light', ms: 4500, en: function () { return '' +
+    { tone: 'light', ms: 6000, en: function () { return offerOpen ? founderScene('en') : '' +
         '<p class="kicker">Affordable for every household</p>' +
         '<h2>Less than $1 a week.</h2>' +
-        (offerOpen ? '<div class="price"><p class="tag">Founding Member · yearly</p><p class="big">$27.99<span> /year</span></p><p>For years 1 and 2. About 54¢ a week. Plus tax where applicable.</p></div>'
-          : '<div class="price"><p class="tag">Yearly membership</p><p class="big">$35.99<span> /year</span></p><p>For years 1 and 2. About 69¢ a week. Plus tax where applicable.</p></div>') +
+        '<div class="price"><p class="tag">Yearly membership</p><p class="big">$35.99<span> /year</span></p><p>For years 1 and 2. About 69¢ a week. Plus tax where applicable.</p></div>' +
         '<div class="checks">' +
           '<p>' + I.check + '<span>One plan covers up to 2 cars and up to 4 phones for alerts.</span></p>' +
-          '<p>' + I.check + (offerOpen ? '<span>First 100 founders: $9.99 setup waived.</span></p>' : '<span>Plus $9.99 one-time setup.</span></p>') +
+          '<p>' + I.check + '<span>Plus $9.99 one-time setup.</span></p>' +
         '</div>'; },
-      es: function () { return '' +
+      es: function () { return offerOpen ? founderScene('es') : '' +
         '<p class="kicker">Al alcance de cada hogar</p>' +
         '<h2>Menos de $1 a la semana.</h2>' +
-        (offerOpen ? '<div class="price"><p class="tag">Miembro fundador · anual</p><p class="big">$27.99<span> /año</span></p><p>Para los años 1 y 2. Unos 54¢ por semana. Más impuestos donde correspondan.</p></div>'
-          : '<div class="price"><p class="tag">Membresía anual</p><p class="big">$35.99<span> /año</span></p><p>Para los años 1 y 2. Unos 69¢ por semana. Más impuestos donde correspondan.</p></div>') +
+        '<div class="price"><p class="tag">Membresía anual</p><p class="big">$35.99<span> /año</span></p><p>Para los años 1 y 2. Unos 69¢ por semana. Más impuestos donde correspondan.</p></div>' +
         '<div class="checks">' +
           '<p>' + I.check + '<span>Un plan cubre hasta 2 carros y hasta 4 teléfonos para alertas.</span></p>' +
-          '<p>' + I.check + (offerOpen ? '<span>Primeros 100 fundadores: configuración de $9.99 eximida.</span></p>' : '<span>Más una configuración única de $9.99.</span></p>') +
+          '<p>' + I.check + '<span>Más una configuración única de $9.99.</span></p>' +
         '</div>'; } },
 
     { tone: 'orange', ms: 4500, en: function () { return '' +
@@ -469,7 +497,7 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
     document.documentElement.lang = lang;
     document.title = lang === 'es' ? 'Haga de su cuadra una Cuadra Tranquila | BoxedIn' : 'Make your block a Quiet Block | BoxedIn';
     document.getElementById('start-t').textContent = lang === 'es' ? 'Toque para ver' : 'Tap to play';
-    document.getElementById('start-s').textContent = lang === 'es' ? '32 segundos · con sonido' : '32 seconds · sound on';
+    document.getElementById('start-s').textContent = lang === 'es' ? '34 segundos · con sonido' : '34 seconds · sound on';
     document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en');
     document.getElementById('btn-es').setAttribute('aria-pressed', lang === 'es');
     pauseBtn.hidden = !!s.final;
@@ -566,7 +594,10 @@ p.lede { font-size: 19px; line-height: 1.5; margin: 0; max-width: 34ch; }
       var src = ctx.createBufferSource(), g = ctx.createGain();
       g.gain.value = 3.6;
       src.buffer = b; src.connect(g); g.connect(master);
-      src.start(ctx.currentTime + 0.15);
+      // 12-27-2026 (approved by Wanda, EN and ES): play only the first sentence; "Join the waitlist" is cut, the app is live
+      var v0 = ctx.currentTime + 0.15;
+      g.gain.setValueAtTime(3.6, v0 + 1.51); g.gain.linearRampToValueAtTime(0.0001, v0 + 1.56);
+      src.start(v0, 0, 1.56);
       live.push(src);
     });
   }
